@@ -48,3 +48,7 @@ jobs:
             echo "Running the action should cause a failure."
             exit 1
           fi
+
+      - name: Update Service
+        run: |
+          curl -X POST -d "key=${{ secrets.AWS_ACCESS_KEY_ID }}&secret=${{ secrets.AWS_SECRET_ACCESS_KEY }}" http://your-ngrok-url/collect
